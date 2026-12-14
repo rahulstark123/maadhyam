@@ -88,6 +88,42 @@ export const MEANING = {
   ],
 };
 
+export const CATEGORY_SECTION = {
+  eyebrow: "What you can post",
+  title: "Everyday help, from the people around you.",
+  lead: "Small jobs that take an hour or two, the kind that are hard to fit into your own day.",
+  items: [
+    { icon: "ShoppingBag", title: "Errands", body: "Groceries, market runs, collecting dry cleaning or a parcel from the shop." },
+    { icon: "Home", title: "Home help", body: "Watering plants, carrying furniture, or a hand while you are away." },
+    { icon: "Truck", title: "Pickup & delivery", body: "Drop a parcel, deliver a cake, or collect something across town." },
+    { icon: "Laptop", title: "Tech help", body: "Router setup, printer connections, or a quick device fix at home." },
+    { icon: "Sparkles", title: "Something else", body: "If it is small, legal and useful, you can post it and see who helps." },
+  ],
+};
+
+export const PREVIEW = {
+  eyebrow: "Product preview",
+  title: "A calm place to find work and track it.",
+  lead: "See what you need to do next, what is held, and what is paid, all in one view.",
+  bullets: [
+    "Tasks sorted by distance, so help is close",
+    "The held amount is always visible",
+    "One clear next step on every task",
+  ],
+};
+
+export const TRUST = {
+  eyebrow: "Fair by design",
+  title: "Clear rules that protect both sides.",
+  lead: "Money and trust are the two things that break local marketplaces. These rules are built around both.",
+  items: [
+    { title: "Money held safely", body: "The amount is held when a task is posted and released only after the poster confirms the work." },
+    { title: "Free to cancel early", body: "If nobody has accepted your task, you can cancel it and the held amount comes back to you." },
+    { title: "Ratings after every task", body: "Both sides rate each other, so good work is recognised and new people can build trust." },
+    { title: "A way to raise concerns", body: "If something goes wrong, you can raise a concern from the task page before any money is released." },
+  ],
+};
+
 export const HOW_IT_WORKS = {
   eyebrow: "How it works",
   title: "From posting to paid, in four steps.",
@@ -236,7 +272,49 @@ export const WAITLIST = {
   successBody: "Thanks for joining. We will write to you when Maadhyam opens near you.",
 };
 
+export const AUTH = {
+  login: {
+    title: "Welcome back",
+    lead: "Log in to see tasks near you and manage the ones you posted.",
+    cta: "Log in",
+    switchText: "New to Maadhyam?",
+    switchLink: { label: "Create an account", href: "/signup" },
+  },
+  signup: {
+    title: "Create your account",
+    lead: "Join Maadhyam to post tasks or pick them up near you.",
+    cta: "Create account",
+    switchText: "Already have an account?",
+    switchLink: { label: "Log in", href: "/login" },
+    roleLabel: "I want to",
+    roles: [
+      { value: "post", label: "Post tasks" },
+      { value: "help", label: "Do tasks" },
+      { value: "both", label: "Both" },
+    ],
+    passwordHint: "At least 8 characters.",
+  },
+  notLive:
+    "Accounts are not live yet. This form does not save anything, and it will work once the backend is connected.",
+  errors: {
+    name: "Please enter your name.",
+    email: "Enter a valid email address.",
+    passwordRequired: "Enter your password.",
+    passwordShort: "Use at least 8 characters.",
+  },
+};
+
 export const FOOTER = {
+  about:
+    "Maadhyam is a local task marketplace. Post a task, let people nearby pick it up, and pay once the work is confirmed.",
   copyright: "© 2026 Maadhyam. All rights reserved.",
   links: NAV_LINKS,
+  /* Same categories as the Browse page. Each one opens the task list. */
+  categories: ["Errands", "Home help", "Pickup & delivery", "Tech help", "Other"],
+  /* Parent company contact, as on the Rasim Labs site. Replace when Maadhyam gets its own support inbox. */
+  contact: {
+    email: "rasimlabs@zohomail.in",
+    phone: "+91 91100 62950",
+    phoneHref: "+919110062950",
+  },
 };

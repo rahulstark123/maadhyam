@@ -14,14 +14,14 @@ export function SectionHeading({
   const isDark = tone === "dark";
   return (
     <Reveal className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
-      <p
-        className={`text-sm font-medium tracking-widest uppercase ${
-          isDark ? "text-zinc-400" : "text-muted-foreground"
+      <span
+        className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wider uppercase ${
+          isDark ? "bg-white/15 text-white" : "bg-tint-lilac text-primary"
         }`}
       >
         {eyebrow}
-      </p>
-      <h2 className="mt-4 text-3xl font-semibold tracking-[-0.01em] text-balance sm:text-5xl">{title}</h2>
+      </span>
+      <h2 className="mt-5 font-display text-4xl leading-[1.05] font-extrabold tracking-[-0.025em] text-balance sm:text-5xl">{title}</h2>
     </Reveal>
   );
 }

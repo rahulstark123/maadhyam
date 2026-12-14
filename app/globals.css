@@ -3,44 +3,85 @@
 /* Class-based dark mode, toggled by components/theme-toggle.tsx */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Maadhyam uses a black and white palette. Primary is near-black in light mode, white in dark mode. */
+/*
+ * Maadhyam Brights: a bold, friendly palette for everyday users.
+ * Violet leads, with sun, mint, sky and pink as playful accents. Each accent has a light tint for card backgrounds.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #0a0a0a;
+  --background: #fff8f0;
+  --foreground: #1d1640;
   --card: #ffffff;
-  --card-foreground: #0a0a0a;
-  --primary: #0a0a0a;
+  --card-foreground: #1d1640;
+  --primary: #6d28d9;
   --primary-foreground: #ffffff;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #0a0a0a;
-  --muted: #f4f4f5;
-  --muted-foreground: #44444d;
-  --accent: #f4f4f5;
-  --accent-foreground: #0a0a0a;
-  --silver: #d4d4d8;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
-  --ring: #0a0a0a;
-  --radius: 0.875rem;
+  --primary-shadow: #4c1d95;
+  --secondary: #fff1c7;
+  --secondary-foreground: #1d1640;
+  --muted: #f3ecff;
+  --muted-foreground: #5d5680;
+  --accent: #ffe6f3;
+  --accent-foreground: #1d1640;
+  --border: #e9def9;
+  --input: #e2d6f5;
+  --ring: #6d28d9;
+  --radius: 1.25rem;
+
+  --sun: #ffc83d;
+  --coral: #ff6b5b;
+  --mint: #2fc9a0;
+  --sky: #38bdf8;
+  --pink: #f472b6;
+  --lilac: #a78bfa;
+  --orange: #fb923c;
+
+  --tint-sun: #fff3c4;
+  --tint-coral: #ffe2dd;
+  --tint-mint: #d6f7ec;
+  --tint-sky: #d8f0ff;
+  --tint-pink: #ffe0f0;
+  --tint-lilac: #ebe3ff;
+
+  --hero-from: #7c3aed;
+  --hero-mid: #db2777;
+  --hero-to: #f97316;
 }
 
 .dark {
-  --background: #000000;
-  --foreground: #fafafa;
-  --card: #09090b;
-  --card-foreground: #fafafa;
-  --primary: #fafafa;
-  --primary-foreground: #0a0a0a;
-  --secondary: #18181b;
-  --secondary-foreground: #fafafa;
-  --muted: #18181b;
-  --muted-foreground: #b4b4bd;
-  --accent: #18181b;
-  --accent-foreground: #fafafa;
-  --silver: #3f3f46;
-  --border: #27272a;
-  --input: #27272a;
-  --ring: #fafafa;
+  --background: #0f0b26;
+  --foreground: #f6f4ff;
+  --card: #181336;
+  --card-foreground: #f6f4ff;
+  --primary: #a78bfa;
+  --primary-foreground: #14102e;
+  --primary-shadow: #5b3fc4;
+  --secondary: #332a5c;
+  --secondary-foreground: #f6f4ff;
+  --muted: #221b44;
+  --muted-foreground: #bdb7e0;
+  --accent: #3a1d3f;
+  --accent-foreground: #f6f4ff;
+  --border: #2f2857;
+  --input: #3a3168;
+  --ring: #a78bfa;
+
+  --sun: #ffd45c;
+  --coral: #ff8377;
+  --mint: #4fdcb4;
+  --sky: #5cc8ff;
+  --pink: #f78ac4;
+  --lilac: #b9a3ff;
+  --orange: #fdae6b;
+
+  --tint-sun: #3b3210;
+  --tint-coral: #3f1d1e;
+  --tint-mint: #113a31;
+  --tint-sky: #102f45;
+  --tint-pink: #3d1830;
+  --tint-lilac: #2a2056;
+
+  --hero-from: #4c1d95;
+  --hero-mid: #9d174d;
+  --hero-to: #c2410c;
 }
 
 @theme inline {
@@ -50,21 +91,36 @@
   --color-card-foreground: var(--card-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-shadow: var(--primary-shadow);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-silver: var(--silver);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --color-sun: var(--sun);
+  --color-coral: var(--coral);
+  --color-mint: var(--mint);
+  --color-sky: var(--sky);
+  --color-pink: var(--pink);
+  --color-lilac: var(--lilac);
+  --color-orange: var(--orange);
+  --color-tint-sun: var(--tint-sun);
+  --color-tint-coral: var(--tint-coral);
+  --color-tint-mint: var(--tint-mint);
+  --color-tint-sky: var(--tint-sky);
+  --color-tint-pink: var(--tint-pink);
+  --color-tint-lilac: var(--tint-lilac);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
+  --radius-2xl: calc(var(--radius) + 16px);
   --font-sans: var(--font-instrument);
+  --font-display: var(--font-bricolage);
   --font-mono: var(--font-jetbrains);
 }
 
@@ -84,7 +140,6 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-weight: 450;
-    font-feature-settings: "ss01";
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -94,39 +149,120 @@
   h2,
   h3,
   h4 {
+    font-family: var(--font-display), var(--font-sans), sans-serif;
     text-wrap: balance;
   }
 }
 
-/* Visual atoms: soft monochrome light, grid and gradient text */
-.hero-mesh {
+/* Brand gradient: the hero, the waitlist panel and the primary highlight */
+.bg-brand {
+  background: linear-gradient(120deg, var(--hero-from) 0%, var(--hero-mid) 55%, var(--hero-to) 100%);
+}
+
+.hero-brand {
   background:
-    radial-gradient(60% 55% at 50% 0%, rgb(0 0 0 / 0.1), transparent 75%),
-    linear-gradient(180deg, #f1f1f3 0%, #ffffff 75%);
+    radial-gradient(60% 50% at 85% 10%, rgb(255 200 61 / 0.55), transparent 70%),
+    radial-gradient(50% 45% at 10% 90%, rgb(56 189 248 / 0.45), transparent 70%),
+    linear-gradient(120deg, var(--hero-from) 0%, var(--hero-mid) 55%, var(--hero-to) 100%);
 }
 
-.dark .hero-mesh {
-  background: radial-gradient(50% 45% at 50% 0%, rgb(255 255 255 / 0.08), transparent 70%);
+.dark .hero-brand {
+  background:
+    radial-gradient(55% 45% at 85% 10%, rgb(255 200 61 / 0.22), transparent 70%),
+    radial-gradient(50% 45% at 10% 90%, rgb(56 189 248 / 0.2), transparent 70%),
+    linear-gradient(120deg, var(--hero-from) 0%, var(--hero-mid) 55%, var(--hero-to) 100%);
 }
 
-.bg-grid {
-  background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
+/* Soft colour blobs for section backgrounds */
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: -1;
 }
 
 .text-gradient {
-  background-image: linear-gradient(180deg, #0a0a0a 0%, #52525b 100%);
+  background-image: linear-gradient(90deg, var(--sun) 0%, var(--pink) 50%, var(--sky) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.dark .text-gradient {
-  background-image: linear-gradient(180deg, #ffffff 0%, #71717a 100%);
+/* Hand-drawn style underline for accent words */
+.squiggle {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16' viewBox='0 0 120 16'%3E%3Cpath d='M2 10 Q 15 2 28 10 T 54 10 T 80 10 T 106 10 T 118 9' fill='none' stroke='%23ffc83d' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0.5em;
+  padding-bottom: 0.12em;
+}
+
+/* Chunky, pressable button: a solid base that sinks when clicked (inspired by playful consumer apps) */
+.btn-chunky {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 5px 0 var(--primary-shadow);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    filter 0.2s ease;
+}
+
+/* Light touch: a small lift, one shine sweep, and the trailing arrow nudges forward. */
+.btn-chunky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.btn-chunky:hover {
+  filter: brightness(1.05);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--primary-shadow);
+}
+
+.btn-chunky:hover::after {
+  transform: translateX(120%);
+}
+
+.btn-chunky > svg:last-child {
+  transition: transform 0.2s ease;
+}
+
+.btn-chunky:hover > svg:last-child {
+  transform: translateX(3px);
+}
+
+.btn-chunky:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--primary-shadow);
+}
+
+.btn-chunky:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+}
+
+/* Playful card with a thick outline and soft lift on hover */
+.card-pop {
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease;
+}
+
+.card-pop:hover {
+  transform: translateY(-4px) rotate(-0.4deg);
+  box-shadow: 0 16px 30px -12px rgb(76 29 149 / 0.25);
+}
+
+.dark .card-pop:hover {
+  box-shadow: 0 16px 30px -12px rgb(0 0 0 / 0.6);
 }
 
 /* Scroll reveal. Only hidden when JavaScript is on, so content still shows without it. */
@@ -142,7 +278,6 @@
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-/* Soft live dot used in pills */
 @keyframes live-ping {
   0% {
     transform: scale(1);
@@ -153,6 +288,20 @@
     transform: scale(2.4);
     opacity: 0;
   }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float-y {
+  animation: float-y 6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -169,7 +318,84 @@
     transform: none;
   }
 
-  .live-ping {
+  .live-ping,
+  .float-y {
     animation: none !important;
   }
+
+  .card-pop:hover,
+  .btn-chunky:hover,
+  .btn-chunky:active {
+    transform: none;
+  }
+
+  .btn-chunky::after,
+  .btn-chunky:hover > svg:last-child {
+    display: none;
+    transform: none;
+  }
+}
+
+/* Map pins (components/app/task-map.tsx). Pills use the theme tokens, so they follow light and dark mode. */
+.mp-icon {
+  background: transparent;
+  border: 0;
+}
+
+.mp {
+  display: inline-block;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 2px solid var(--foreground);
+  background: var(--sun);
+  color: #1d1640;
+  padding: 0.3rem 0.6rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--foreground);
+  transition: transform 0.2s ease;
+}
+
+.dark .mp {
+  border-color: #0f0b26;
+  box-shadow: 0 3px 0 #0f0b26;
+}
+
+.mp:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.mp-on {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary-shadow);
+  box-shadow: 0 3px 0 var(--primary-shadow);
+}
+
+.mp-urgent {
+  position: relative;
+}
+
+.mp-urgent::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--coral);
+  border: 2px solid #ffffff;
+}
+
+.me-dot {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--pink);
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 7px rgb(244 114 182 / 0.25);
 }

@@ -21,22 +21,24 @@ export function Navbar() {
   }, []);
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full border-b transition-colors duration-300 ${
-        scrolled || open ? "border-border bg-background/80 backdrop-blur-xl" : "border-transparent bg-background/0"
-      }`}
-    >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+    <header className="fixed inset-x-0 top-0 z-50 w-full px-3 pt-3 sm:px-6">
+      <div
+        className={`mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 rounded-full px-4 transition-all duration-300 sm:px-5 ${
+          scrolled || open
+            ? "border-2 border-border bg-card/90 shadow-lg shadow-primary/10 backdrop-blur-xl"
+            : "border-2 border-white/40 bg-card/95 shadow-md backdrop-blur"
+        }`}
+      >
         <Link href="/" className="rounded-md outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring" aria-label="Maadhyam home">
           <Logo />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="rounded-full px-4 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-primary"
             >
               {link.label}
             </a>
@@ -44,10 +46,16 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/login"
+            className="hidden rounded-full px-4 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:inline-flex"
+          >
+            Log in
+          </Link>
           <ThemeToggle />
           <a
             href="#waitlist"
-            className="hidden h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground shadow-lg shadow-black/10 transition-transform hover:-translate-y-0.5 sm:inline-flex"
+            className="btn-chunky hidden h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground sm:inline-flex"
           >
             Get early access
             <ArrowRight className="size-4" />
@@ -58,7 +66,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-background/70 md:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-full border-2 border-border bg-card md:hidden"
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
@@ -66,22 +74,29 @@ export function Navbar() {
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label="Mobile" className="border-t border-border bg-background md:hidden">
-          <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-6">
+        <nav id="mobile-menu" aria-label="Mobile" className="mx-auto mt-3 max-w-6xl rounded-3xl border-2 border-border bg-card p-3 shadow-xl md:hidden">
+          <div className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-3 text-base font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                className="rounded-2xl px-4 py-3 text-base font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-primary"
               >
                 {link.label}
               </a>
             ))}
+            <Link
+              href="/login"
+              onClick={() => setOpen(false)}
+              className="rounded-2xl px-4 py-3 text-base font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              Log in
+            </Link>
             <a
               href="#waitlist"
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary text-sm font-medium text-primary-foreground"
+              className="btn-chunky mt-2 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary text-sm font-bold text-primary-foreground"
             >
               Get early access
               <ArrowRight className="size-4" />
